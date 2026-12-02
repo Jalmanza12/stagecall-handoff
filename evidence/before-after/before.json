@@ -1,0 +1,11 @@
+{
+  "label": "before",
+  "base": "http://localhost:8801/",
+  "when": "2026-12-02T19:53:28.924Z",
+  "expected": "Profile tab shows Mara Voss, \"Signed in as …\" and Upcoming; no page errors",
+  "actual": "Profile did not render (screen stayed on previous tab or blank)",
+  "pageErrors": [
+    "api.isDemo is not a function"
+  ],
+  "pass": false
+}

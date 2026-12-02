@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StageCall handoff package</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root { --wall:#121014; --ink:#1A1714; --pink:#FF1F8E; --green:#39FF14; --yellow:#FFF200; --mute:#D4D4D4; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--wall); color:#fff; font:17px/1.5 'Archivo',Arial,sans-serif; }
+.tape { height:14px; background:repeating-linear-gradient(-45deg,#FFF200 0 9px,#121014 9px 18px); }
+main { max-width:1000px; margin:0 auto; padding:30px 20px 60px; }
+h1 { font:400 clamp(44px,7vw,70px)/1 'Anton',Impact,sans-serif; margin:0; }
+.hand { font:700 30px 'Caveat',cursive; color:var(--yellow); }
+p.lede { color:var(--mute); max-width:760px; }
+a { color:var(--yellow); }
+h2 { display:inline-block; font:700 15px 'Space Mono',monospace; letter-spacing:3px; text-transform:uppercase; background:var(--pink); color:var(--ink); border:3px solid var(--ink); padding:6px 14px; margin:36px 0 14px; transform:rotate(-1deg); }
+.grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.card { display:block; background:#fff; color:var(--ink); border:3px solid var(--ink); padding:16px 18px; text-decoration:none; box-shadow:6px 6px 0 var(--pink); transition:transform .15s; }
+.card:hover, .card:focus-visible { transform:translate(-2px,-2px); outline:3px solid var(--yellow); }
+.card.g { box-shadow:6px 6px 0 var(--green); } .card.y { box-shadow:6px 6px 0 var(--yellow); }
+.card b { font:400 26px/1.1 'Anton',Impact,sans-serif; display:block; letter-spacing:.3px; }
+.card span { display:block; color:#4A4A4A; font-size:15px; margin-top:4px; }
+.card code { font:12px 'Space Mono',monospace; color:#D10069; }
+.pts { float:right; font:700 12px 'Space Mono',monospace; background:var(--yellow); border:2px solid var(--ink); padding:2px 6px; }
+table { width:100%; border-collapse:collapse; background:#fff; color:var(--ink); border:3px solid var(--ink); font-size:15px; }
+td, th { padding:8px 12px; border-top:2px solid #EEEDE8; text-align:left; vertical-align:top; }
+th { background:var(--ink); color:#fff; font:700 12px 'Space Mono',monospace; text-transform:uppercase; }
+.ok { color:#0b7a00; font-weight:800; } .you { color:#D10069; font-weight:800; }
+footer { color:#9a979f; font-size:14px; margin-top:40px; }
+img.hero { width:100%; border:3px solid var(--ink); margin-top:20px; }
+@media (prefers-reduced-motion: reduce) { .card { transition:none; } }
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<main>
+<h1>STAGECALL HANDOFF</h1>
+<div class="hand">making it easy for the next venue or artist</div>
+<p class="lede">The documentation package for <b>StageCall</b>, a gig marketplace prototype for local artists and venues (live at <a href="https://jmainord-cell.github.io/StageCall-App/">jmainord-cell.github.io/StageCall-App</a>). It covers version <code>main @ 187852a</code>, checked 2 December 2026. The <b>next person</b> is a venue owner or an artist using StageCall for the first time.</p>
+<a href="infographic.svg"><img class="hero" src="infographic.png" alt="StageCall infographic: venue and artist steps from posting a gig to a booked show, what's behind the app, and current status"></a>
+
+<h2>01 · Visualize it</h2>
+<div class="grid">
+  <a class="card" href="infographic.svg"><span class="pts">20 pts</span><b>Infographic</b><span>The whole booking loop on one page, plus status. Editable SVG; PNG copy too.</span><code>infographic.svg · infographic.png</code></a>
+  <a class="card g" href="overview.html"><span class="pts">20 pts</span><b>Interactive overview</b><span>Purpose, audience, status, limits, next steps. Role toggle, status filter, saved checklist. Opens offline.</span><code>overview.html</code></a>
+  <a class="card y" href="text-summary.md"><b>Text summary</b><span>The same facts as plain text, kept to compare formats.</span><code>text-summary.md</code></a>
+</div>
+
+<h2>02 · Document it</h2>
+<div class="grid">
+  <a class="card" href="guide.html"><span class="pts">40 pts</span><b>Getting-started guide</b><span>Setup → post → apply → book → booked, with 11 annotated screenshots of the live app and troubleshooting/FAQ.</span><code>guide.html</code></a>
+  <a class="card g" href="guide.pdf"><b>Guide as PDF</b><span>The same guide, printable.</span><code>guide.pdf</code></a>
+</div>
+
+<h2>03 · Showcase it</h2>
+<div class="grid">
+  <a class="card" href="showcase.mp4"><span class="pts">40 pts</span><b>Showcase video</b><span>72 s MP4: the problem → venue posts → artist applies → venue books → result. Real screens, captions, motion.</span><code>showcase.mp4 · source/video/</code></a>
+</div>
+
+<h2>04 · Prove it</h2>
+<div class="grid">
+  <a class="card" href="test-report.md"><span class="pts">20 pts</span><b>Test report</b><span>Two workflows run by an AI agent on the live app (both pass), plus a before/after of the PR #4 fix.</span><code>test-report.md · evidence/</code></a>
+  <a class="card g" href="changelog.md"><span class="pts">10 pts</span><b>Changelog</b><span>Added / Improved / Fixed / Known issues, every entry tied to a commit.</span><code>changelog.md</code></a>
+  <a class="card y" href="changelog-update-prompt.md"><b>Changelog update workflow</b><span>Git commands, the prompt to reuse, and a checklist.</span><code>changelog-update-prompt.md</code></a>
+</div>
+
+<h2>Across all parts</h2>
+<div class="grid">
+  <a class="card" href="tool-log.md"><b>Tool log</b><span>9 tools investigated, 6 used, with corrections and usefulness.</span><code>tool-log.md</code></a>
+  <a class="card g" href="reflection.md"><b>Reflection</b><span>200–300 words.</span><code>reflection.md</code></a>
+  <a class="card y" href="evidence/"><b>Evidence</b><span>Screenshots, run logs, JSON results, before/after captures.</span><code>evidence/</code></a>
+  <a class="card" href="source/"><b>Source</b><span>Test scripts, the video project, the overview builder.</span><code>source/</code></a>
+</div>
+
+<h2>Checklist</h2>
+<table>
+  <tr><th>Requirement</th><th>Where</th><th>Status</th></tr>
+  <tr><td>Infographic exported; labels fact-checked</td><td>infographic.svg / .png</td><td class="ok">Done</td></tr>
+  <tr><td>Self-contained HTML overview; two interactions work</td><td>overview.html</td><td class="ok">Done (3 interactions, tested)</td></tr>
+  <tr><td>Text and visual versions kept and compared</td><td>text-summary.md · overview.html · reflection.md</td><td class="ok">Done</td></tr>
+  <tr><td>Guide: end-to-end workflow, troubleshooting, personally validated</td><td>guide.html / .pdf</td><td class="you">Guide done · hand check: owner to sign at the end of the guide</td></tr>
+  <tr><td>5+ authentic screenshots, annotated</td><td>guide (11) · evidence/screenshots (16)</td><td class="ok">Done</td></tr>
+  <tr><td>30–90 s MP4, 3+ scenes, motion, real footage</td><td>showcase.mp4 (72 s, 6 scenes)</td><td class="ok">Done</td></tr>
+  <tr><td>Two documented workflows with visual evidence</td><td>test-report.md</td><td class="ok">Done</td></tr>
+  <tr><td>Before/after pair</td><td>test-report.md Test 3 · evidence/before-after</td><td class="ok">Done (retrospective, labelled)</td></tr>
+  <tr><td>Evidence-based changelog + update workflow</td><td>changelog.md · changelog-update-prompt.md</td><td class="ok">Done</td></tr>
+  <tr><td>Tool log: 3+ investigated, 2+ used</td><td>tool-log.md</td><td class="ok">Done (9 / 6)</td></tr>
+  <tr><td>200–300 word reflection</td><td>reflection.md</td><td class="you">Owner writes (facts provided)</td></tr>
+  <tr><td>One link, index, relative paths, no secrets</td><td>this page</td><td class="ok">Done</td></tr>
+</table>
+
+<footer>No part of the StageCall app or its repository was changed to make this package. Sample artists and venues in the screenshots are fictional. Screenshots are real captures of the live app on 2 Dec 2026.</footer>
+</main>
+<div class="tape"></div>
+</body>
+</html>

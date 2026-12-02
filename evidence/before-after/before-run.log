@@ -1,0 +1,10 @@
+2026-12-02T19:46:22.459Z  console error: Failed to load resource: the server responded with a status of 404 (File not found)
+2026-12-02T19:46:26.875Z  signed in as mara-voss@example.com
+2026-12-02T19:46:26.909Z  PAGE ERROR: api.isDemo is not a function
+2026-12-02T19:46:29.443Z  screenshot ../../evidence/before-after/before-profile.png
+2026-12-02T19:46:29.443Z  FAIL before: Profile did not render (screen stayed on previous tab or blank); errors: ["api.isDemo is not a function"]
+2026-12-02T19:53:20.728Z  console error: Failed to load resource: the server responded with a status of 404 (File not found)
+2026-12-02T19:53:26.188Z  signed in as mara-voss@example.com
+2026-12-02T19:53:26.214Z  PAGE ERROR: api.isDemo is not a function
+2026-12-02T19:53:28.924Z  screenshot ../../evidence/before-after/before-profile.png
+2026-12-02T19:53:28.924Z  FAIL before: Profile did not render (screen stayed on previous tab or blank); errors: ["api.isDemo is not a function"]

@@ -1,0 +1,15 @@
+2026-12-02T19:58:42.364Z  console error: Failed to load resource: the server responded with a status of 404 ()
+2026-12-02T19:58:43.495Z  screenshot ../../evidence/screenshots/guide/guide-01-create-account-tab.png
+2026-12-02T19:58:44.158Z  screenshot ../../evidence/screenshots/guide/guide-02-sign-up-form.png
+2026-12-02T19:58:49.574Z  signed in as mara-voss@example.com
+2026-12-02T19:58:50.224Z  screenshot ../../evidence/screenshots/guide/guide-05-artist-apply.png
+2026-12-02T19:58:54.543Z  screenshot ../../evidence/screenshots/guide/guide-06-artist-applied.png
+2026-12-02T19:59:01.909Z  signed in as corner-stage@example.com
+2026-12-02T19:59:02.419Z  screenshot ../../evidence/screenshots/guide/guide-03-venue-post-tile.png
+2026-12-02T19:59:03.740Z  screenshot ../../evidence/screenshots/guide/guide-04-venue-post-form.png
+2026-12-02T19:59:04.652Z  screenshot ../../evidence/screenshots/guide/guide-07-venue-your-gigs.png
+2026-12-02T19:59:05.227Z  screenshot ../../evidence/screenshots/guide/guide-08-venue-book.png
+2026-12-02T19:59:10.465Z  screenshot ../../evidence/screenshots/guide/guide-09-venue-booked.png
+2026-12-02T19:59:12.918Z  screenshot ../../evidence/screenshots/guide/guide-10-artist-booked.png
+2026-12-02T19:59:14.368Z  screenshot ../../evidence/screenshots/guide/guide-11-artist-upcoming.png
+2026-12-02T19:59:20.265Z  cleanup done: gig open, application withdrawn

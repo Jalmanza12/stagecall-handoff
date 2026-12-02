@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StageCall: project overview</title>
+<!-- Fonts are the app's own (Google Fonts). Offline, the page falls back to system fonts and still works. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Colors and fonts copied from StageCall's index.html (:root tokens) */
+:root {
+  --wall: #121014; --paper: #EEEDE8; --s1: #FFFFFF; --ink: #1A1714; --mute: #4A4A4A;
+  --accent: #FF1F8E; --accent-ink: #D10069; --teal: #39FF14; --hi: #FFF200; --red: #E0001B;
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Menlo, monospace;
+  --hand: 'Caveat', 'Comic Sans MS', cursive;
+  --hazard: repeating-linear-gradient(-45deg, #FFF200 0 9px, #121014 9px 18px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--wall); }
+body { margin: 0; font-family: var(--body); color: #fff; background: var(--wall); line-height: 1.5; }
+.tape { height: 14px; background: var(--hazard); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.logo { width: 60px; height: 60px; background: var(--hi); border: 4px solid var(--accent); border-radius: 8px; display: grid; place-items: center; font-size: 32px; color: var(--ink); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 7vw, 72px); margin: 0; line-height: 1; letter-spacing: .5px; }
+.hand { font-family: var(--hand); color: var(--hi); font-size: 30px; }
+.stamp { margin-left: auto; background: var(--hi); color: var(--ink); font-family: var(--mono); font-size: 14px; padding: 10px 14px; border: 3px solid var(--ink); transform: rotate(3deg); }
+.lede { color: #D4D4D4; font-size: 19px; max-width: 760px; margin: 14px 0 0; }
+a { color: var(--hi); }
+.label { display: inline-block; font-family: var(--mono); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 15px; background: var(--accent); color: var(--ink); padding: 6px 14px; border: 3px solid var(--ink); margin: 40px 0 16px; transform: rotate(-1deg); }
+.card { background: var(--s1); color: var(--ink); border: 3px solid var(--ink); padding: 18px 20px; box-shadow: 6px 6px 0 var(--accent); }
+.card.green { box-shadow: 6px 6px 0 var(--teal); }
+.card.yellow { box-shadow: 6px 6px 0 var(--hi); }
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card h3 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0 0 6px; letter-spacing: .3px; }
+.card p { margin: 0; }
+.muted { color: var(--mute); }
+/* controls styled like the app's chips and seg buttons */
+.seg { display: inline-flex; border: 3px solid var(--ink); background: var(--s1); padding: 4px; border-radius: 6px; flex-wrap: wrap; }
+.seg button, .chip { font: 700 15px var(--body); text-transform: uppercase; letter-spacing: .5px; border: 0; background: transparent; color: var(--ink); padding: 10px 18px; border-radius: 4px; cursor: pointer; min-height: 44px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: var(--s1); border: 3px solid var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--hi); outline-offset: 3px; }
+/* steps */
+.steps { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.step { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: start; }
+.step img { width: 120px; border: 3px solid var(--ink); display: block; }
+.step b.n { font-family: var(--display); font-weight: 400; font-size: 34px; color: var(--accent-ink); line-height: 1; display: block; }
+/* feature table */
+.feat { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.feat li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; background: var(--s1); color: var(--ink); border: 3px solid var(--ink); padding: 12px 16px; }
+.feat li[hidden] { display: none; }
+.badge { font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: 1px; padding: 4px 8px; border: 2px solid var(--ink); text-align: center; }
+.b-tested { background: var(--teal); }
+.b-built { background: #C9F5BD; }
+.b-issue { background: var(--red); color: #fff; }
+.b-planned { background: #fff; border-style: dashed; }
+.feat .src { font: 12px var(--mono); color: var(--mute); display: block; margin-top: 4px; }
+.count { font-family: var(--mono); color: #D4D4D4; margin-top: 10px; }
+/* checklist */
+.check li { list-style: none; margin: 0 0 10px; }
+.check { padding: 0; margin: 12px 0 0; }
+.check label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.check input:checked + span { text-decoration: line-through; color: var(--mute); }
+.bar { height: 14px; border: 3px solid var(--ink); background: #fff; margin-top: 12px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .3s; }
+details { background: var(--s1); color: var(--ink); border: 3px solid var(--ink); margin: 0 0 12px; }
+summary { cursor: pointer; padding: 14px 18px; font-weight: 800; font-size: 17px; }
+details > div { padding: 0 18px 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+td, th { border-top: 2px solid var(--paper); padding: 8px 6px; text-align: left; vertical-align: top; }
+th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+footer { margin-top: 50px; color: #9a979f; font-size: 14px; }
+@media (max-width: 560px) { .feat li { grid-template-columns: 1fr; } .stamp { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<div class="wrap">
+<header>
+  <div class="logo" aria-hidden="true">♫</div>
+  <div>
+    <h1>STAGECALL</h1>
+    <div class="hand">gigs for local artists &amp; venues</div>
+  </div>
+  <div class="stamp">VERSION main @ 187852a<br>CHECKED 2 DEC 2026</div>
+</header>
+<p class="lede">A companion to the real app at <a href="https://jmainord-cell.github.io/StageCall-App/">jmainord-cell.github.io/StageCall-App</a>. StageCall helps <b>venues</b> in small towns find a DJ, band, solo musician or singer for a night, and helps <b>artists</b> find paid gigs within driving distance. The prototype is set in Arkansas.</p>
+
+<!-- 1. Purpose and audience -->
+<div class="label">Who it's for</div>
+<div class="grid">
+  <div class="card"><h3>Venue owners</h3><p>Bars, cafés, clubs and small stages that need an act for a night and want artists from their town, their region or the whole state.</p></div>
+  <div class="card green"><h3>Artists</h3><p>DJs, bands, solo musicians and singers who want paid gigs nearby, with the pay, distance and travel help shown up front.</p></div>
+  <div class="card yellow"><h3>The problem</h3><p>Outside big cities, booking happens by word of mouth and social media posts. StageCall puts open gigs and the artists who want them in one place, with distance built in.</p></div>
+</div>
+
+<!-- 2. Interaction 1: role toggle changes the getting-started steps -->
+<div class="label">How to get started</div>
+<div class="seg" role="group" aria-label="Show the steps for">
+  <button type="button" aria-pressed="true" data-role="venue">I'm a venue</button>
+  <button type="button" aria-pressed="false" data-role="artist">I'm an artist</button>
+</div>
+<ol class="steps" id="steps-venue" aria-label="Steps for a venue">
+  <li class="card step"><img src="{{IMG:07-venue-gigs}}" alt="Gigs tab for a venue: Post a gig tiles for DJ, Band, Solo musician, Singer, and Your gigs below"><div><b class="n">1</b><b>Create an account</b> on the sign-in screen: choose <i>Venue</i>, then name your place, town, what you book and your stage gear.<p class="muted">Then on <b>Gigs</b>, tap DJ, Band, Solo musician or Singer to post a gig.</p></div></li>
+  <li class="card step"><img src="{{IMG:09-venue-review}}" alt="Review sheet: one applicant, Mara Voss, with Decline and Book buttons"><div><b class="n">2</b><b>Tap your gig</b> under <i>Your gigs</i> to see who applied, with each artist's act, styles and distance.</div></li>
+  <li class="card step"><img src="{{IMG:13-map}}" alt="Map of Arkansas with gig counts per town"><div><b class="n">3</b><b>Tap Book.</b> The gig is filled, other applicants see "Not selected", and it becomes a live show on the <i>Map</i>. Changed your mind? <i>Undo booking</i>.</div></li>
+</ol>
+<ol class="steps" id="steps-artist" aria-label="Steps for an artist" hidden>
+  <li class="card step"><img src="{{IMG:04-artist-gigs}}" alt="Gigs near you: list of venue gigs with pay, distance and Apply buttons"><div><b class="n">1</b><b>Create an account</b>: choose <i>Artist / band</i>, then your name, what you do, your styles and your town.<p class="muted">Gigs near you lists open gigs within 15 mi, 75 mi or statewide.</p></div></li>
+  <li class="card step"><img src="{{IMG:04-artist-gigs}}" alt="A Corner Stage gig card with an Apply button"><div><b class="n">2</b><b>Tap Apply</b> on a gig. It moves to <i>Profile → Waiting to hear back</i>; tap <i>Withdraw application</i> to take it back.</div></li>
+  <li class="card step"><img src="{{IMG:11-artist-booked}}" alt="The gig card now reads You're booked. See you there!"><div><b class="n">3</b><b>Get booked.</b> The gig says "You're booked. See you there!" and shows under <i>Profile → Upcoming</i>.</div></li>
+</ol>
+
+<!-- 3. Interaction 2: status filter over the feature list; facts vs plans -->
+<div class="label">What works today</div>
+<p style="margin:0 0 12px;color:#D4D4D4">Every item is labelled with how we know. <b style="color:var(--teal)">Tested</b> means an AI agent ran it on the live app on 2 Dec 2026 (see the test report). <b>Built</b> means it's in the code and README but wasn't part of the tests. <b>Planned</b> means it doesn't exist yet.</p>
+<div class="chips" role="group" aria-label="Filter by status">
+  <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+  <button type="button" class="chip" aria-pressed="false" data-filter="tested">Tested</button>
+  <button type="button" class="chip" aria-pressed="false" data-filter="built">Built, not tested</button>
+  <button type="button" class="chip" aria-pressed="false" data-filter="issue">Known issue</button>
+  <button type="button" class="chip" aria-pressed="false" data-filter="planned">Planned</button>
+</div>
+<ul class="feat" id="feat">
+  <li data-s="tested"><span class="badge b-tested">Tested</span><div><b>Sign in with email and password</b><span class="src">Tests 1–2 · test-report.md</span></div></li>
+  <li data-s="tested"><span class="badge b-tested">Tested</span><div><b>Apply to a gig, withdraw an application</b>: saved, still there after a refresh<span class="src">Test 1 · screenshots 04–06</span></div></li>
+  <li data-s="tested"><span class="badge b-tested">Tested</span><div><b>Review applicants and Book</b>; <b>Undo booking</b> reopens the gig<span class="src">Test 2 · screenshots 09, 10, 16</span></div></li>
+  <li data-s="tested"><span class="badge b-tested">Tested</span><div><b>The artist sees the booking</b> on the gig and under Profile → Upcoming<span class="src">Test 2 · screenshots 11–12</span></div></li>
+  <li data-s="tested"><span class="badge b-tested">Tested</span><div><b>Profile works with an outdated saved file</b> (PR #4 fix, before/after)<span class="src">Test 3 · evidence/before-after</span></div></li>
+  <li data-s="built"><span class="badge b-built">Built</span><div><b>Create an account and set up a profile</b> (artist or venue). Screens captured; not submitted, to keep test accounts out of the live database.<span class="src">screenshot 02 · README</span></div></li>
+  <li data-s="built"><span class="badge b-built">Built</span><div><b>Post a gig</b>: type, date, time, pay, style, reach, travel help. Form captured; not submitted (gigs can't be deleted).<span class="src">screenshot 08 · README</span></div></li>
+  <li data-s="built"><span class="badge b-built">Built</span><div><b>Map of Arkansas</b> with open gigs and live shows, by town<span class="src">screenshot 13 · README</span></div></li>
+  <li data-s="built"><span class="badge b-built">Built</span><div><b>Musicians board</b>: bands and singers post what they need and team up<span class="src">screenshot 15 · README</span></div></li>
+  <li data-s="built"><span class="badge b-built">Built</span><div><b>Reels, likes, follows, social links, uploads</b> (video, audio, photos up to 50 MB)<span class="src">screenshot 14 · README · commit 17519f3</span></div></li>
+  <li data-s="built"><span class="badge b-built">Built</span><div><b>Desktop layout</b> at 1024 px and wider<span class="src">README · commit e2e4eb7</span></div></li>
+  <li data-s="issue"><span class="badge b-issue">Known issue</span><div><b>"Try as an artist / venue" buttons don't sign in.</b> The demo password isn't set, so they only fill in the email. Use Create account instead.<span class="src">screenshot 03 · test-report.md</span></div></li>
+  <li data-s="issue"><span class="badge b-issue">Known issue</span><div><b>After a refresh the app reopens your last tab</b>, not Gigs.<span class="src">observed in Tests 1–2</span></div></li>
+  <li data-s="issue"><span class="badge b-issue">Known issue</span><div><b>No site icon</b>: harmless 404 in the browser log.<span class="src">booking-flow-run.log</span></div></li>
+  <li data-s="planned"><span class="badge b-planned">Planned</span><div><b>Edit your profile after sign-up</b><span class="src">README "Not built yet"</span></div></li>
+  <li data-s="planned"><span class="badge b-planned">Planned</span><div><b>See gig invitations as an artist</b> (venues can already send them)<span class="src">README "Not built yet"</span></div></li>
+  <li data-s="planned"><span class="badge b-planned">Planned</span><div><b>Messaging</b> between venues and artists<span class="src">README "Not built yet"</span></div></li>
+  <li data-s="planned"><span class="badge b-planned">Planned</span><div><b>Payments and deposits</b>, and a <b>fan/listener</b> role<span class="src">README "Not built yet"</span></div></li>
+</ul>
+<p class="count" id="count" aria-live="polite"></p>
+
+<!-- 4. Interaction 3: try-it checklist (saved in this browser) -->
+<div class="label">Try it yourself</div>
+<div class="card yellow">
+  <p><b>A 5-minute first visit</b>, ticked off as you go. Your ticks are saved in this browser only.</p>
+  <ul class="check" id="check">
+    <li><label><input type="checkbox" data-k="open"><span>Open the app on your phone: <a style="color:var(--accent-ink)" href="https://jmainord-cell.github.io/StageCall-App/">jmainord-cell.github.io/StageCall-App</a></span></label></li>
+    <li><label><input type="checkbox" data-k="acct"><span>Tap <b>Create account</b>, pick Artist / band or Venue, enter an email and a password of at least 8 characters</span></label></li>
+    <li><label><input type="checkbox" data-k="prof"><span>Fill in your profile: name, what you do (or book), styles, town</span></label></li>
+    <li><label><input type="checkbox" data-k="gigs"><span>Open <b>Gigs</b>: venues post a gig; artists change "Within 75 mi" and apply to one</span></label></li>
+    <li><label><input type="checkbox" data-k="map"><span>Open <b>Map</b> and tap a town to see its venues</span></label></li>
+    <li><label><input type="checkbox" data-k="me"><span>Open <b>Profile</b> and find <b>My events</b></span></label></li>
+  </ul>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="muted" id="checkcount" aria-live="polite" style="margin-top:6px"></p>
+</div>
+
+<!-- 5. Limitations and next steps: expandable -->
+<div class="label">Limits &amp; next steps</div>
+<details><summary>What this prototype is not (yet)</summary><div>
+  <p>It's a class prototype. The sample artists and venues (Mara Voss, The Corner Stage, DJ Kestrel and the rest) are made up; the towns are real. Sample reels are free stock footage from Pexels showing models. There are no payments, contracts or messages: venue and artist still settle details outside the app.</p></div></details>
+<details><summary>How it was tested, and what wasn't</summary><div>
+  <p>On 2 Dec 2026 an AI agent drove the live app in Chrome at phone size with the two sample accounts, ran two workflows (apply, then book) and undid every change. Everything passed except the demo buttons. Not tested: sign-up end to end, posting a gig, uploads, the Musicians board, desktop layout, Safari, Firefox and real phones. Details in <code>test-report.md</code>.</p></div></details>
+<details><summary>Next steps</summary><div>
+  <table><tr><th>What</th><th>Why</th><th>Status</th></tr>
+    <tr><td>Switch on the demo login</td><td>So visitors can look around without an account</td><td>Team decision: needs a demo-only password in <code>api.js</code></td></tr>
+    <tr><td>Profile editing</td><td>You can't change your profile after sign-up</td><td>Planned</td></tr>
+    <tr><td>Invitations for artists</td><td>Venues can invite, but artists can't see it yet</td><td>Planned</td></tr>
+    <tr><td>Messaging</td><td>Agree on details inside the app</td><td>Planned</td></tr>
+    <tr><td>Test on Safari and real phones</td><td>Only Chrome was tested</td><td>To do</td></tr>
+  </table></div></details>
+
+<!-- 6. Changelog highlights -->
+<div class="label">Recent changes</div>
+<div class="grid">
+  <div class="card"><h3>1 Dec · PR #4</h3><p><b>Fixed:</b> Profile could crash right after an update (outdated saved <code>api.js</code>). <span class="muted">5bec8d9</span></p></div>
+  <div class="card green"><h3>1 Dec · PR #3</h3><p><b>Added:</b> "Try as…" demo buttons and an About &amp; credits screen. <span class="muted">9dbf116</span></p></div>
+  <div class="card yellow"><h3>28 Nov · PR #2</h3><p><b>Added:</b> real stock reels, working social links, desktop layout. <span class="muted">e2e4eb7</span></p></div>
+  <div class="card"><h3>28 Nov · PR #1</h3><p><b>Added:</b> accounts, the database, My events, Musicians board, uploads. <span class="muted">34d5e63 …</span></p></div>
+</div>
+<p style="color:#D4D4D4">Full list with every commit: <a href="changelog.md">changelog.md</a>.</p>
+
+<footer>
+  Part of the StageCall handoff package: <a href="index.html">index</a> · <a href="guide.html">user guide</a> · <a href="test-report.md">test report</a> · <a href="infographic.svg">infographic</a>.<br>
+  Built from the live app, its README and Git history on 2 Dec 2026. Screenshots are real captures of the live app with fictional sample accounts.
+</footer>
+</div>
+<div class="tape"></div>
+<script>
+// Interaction 1: role toggle
+document.querySelectorAll('[data-role]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('[data-role]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    document.getElementById('steps-venue').hidden = b.dataset.role !== 'venue';
+    document.getElementById('steps-artist').hidden = b.dataset.role !== 'artist';
+  });
+});
+// Interaction 2: status filter
+var names = { all: 'items', tested: 'tested items', built: 'built but untested items', issue: 'known issues', planned: 'planned items' };
+function filter(s) {
+  var n = 0;
+  document.querySelectorAll('#feat li').forEach(function (li) { var show = s === 'all' || li.dataset.s === s; li.hidden = !show; if (show) n++; });
+  document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.filter === s)); });
+  document.getElementById('count').textContent = 'Showing ' + n + ' ' + names[s] + '.';
+}
+document.querySelectorAll('[data-filter]').forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.filter); }); });
+filter('all');
+// Interaction 3: checklist with progress, kept in this browser
+var KEY = 'stagecall-overview-checklist';
+var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+var boxes = document.querySelectorAll('#check input');
+function progress() {
+  var done = 0; boxes.forEach(function (c) { if (c.checked) done++; });
+  document.getElementById('bar').style.width = (100 * done / boxes.length) + '%';
+  document.getElementById('checkcount').textContent = done + ' of ' + boxes.length + ' done' + (done === boxes.length ? '. You’ve seen the whole app!' : '.');
+}
+boxes.forEach(function (c) {
+  c.checked = !!saved[c.dataset.k];
+  c.addEventListener('change', function () { saved[c.dataset.k] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} progress(); });
+});
+progress();
+</script>
+</body>
+</html>

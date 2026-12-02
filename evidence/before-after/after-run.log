@@ -1,0 +1,8 @@
+2026-12-02T19:46:30.910Z  console error: Failed to load resource: the server responded with a status of 404 (File not found)
+2026-12-02T19:46:36.833Z  signed in as mara-voss@example.com
+2026-12-02T19:46:39.446Z  screenshot ../../evidence/before-after/after-profile.png
+2026-12-02T19:46:39.446Z  PASS after: Profile rendered with "Signed in as mara-voss@example.com" and Upcoming; errors: []
+2026-12-02T19:53:31.806Z  console error: Failed to load resource: the server responded with a status of 404 (File not found)
+2026-12-02T19:53:36.739Z  signed in as mara-voss@example.com
+2026-12-02T19:53:39.396Z  screenshot ../../evidence/before-after/after-profile.png
+2026-12-02T19:53:39.396Z  PASS after: Profile rendered with "Signed in as mara-voss@example.com" and Upcoming; errors: []

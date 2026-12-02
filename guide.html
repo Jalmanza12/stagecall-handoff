@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StageCall: getting started guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1A1714; --mute:#4A4A4A; --paper:#EEEDE8; --accent:#FF1F8E; --accent-ink:#D10069; --green:#39FF14; --hi:#FFF200; --red:#E0001B;
+  --display:'Anton',Impact,'Arial Narrow',sans-serif; --body:'Archivo','Helvetica Neue',Arial,sans-serif; --mono:'Space Mono',Menlo,monospace; }
+* { box-sizing:border-box; }
+body { margin:0; font:17px/1.55 var(--body); color:var(--ink); background:var(--paper); }
+.tape { height:12px; background:repeating-linear-gradient(-45deg,#FFF200 0 9px,#121014 9px 18px); }
+main { max-width:880px; margin:0 auto; padding:24px 22px 60px; }
+.cover { background:#121014; color:#fff; padding:30px 28px; margin:0 -22px 30px; }
+h1 { font:400 clamp(40px,7vw,62px)/1 var(--display); margin:0; letter-spacing:.5px; }
+.cover .hand { font:700 28px 'Caveat',cursive; color:var(--hi); }
+.cover p { color:#D4D4D4; margin:12px 0 0; }
+h2 { font:400 32px/1.1 var(--display); margin:44px 0 10px; letter-spacing:.3px; border-bottom:4px solid var(--ink); padding-bottom:6px; }
+h2 .tag { font:700 13px var(--mono); letter-spacing:2px; text-transform:uppercase; background:var(--accent); padding:4px 10px; vertical-align:middle; margin-left:10px; border:2px solid var(--ink); }
+h2 .tag.g { background:var(--green); }
+h3 { font-size:20px; margin:26px 0 8px; }
+.box { background:#fff; border:3px solid var(--ink); padding:14px 18px; margin:14px 0; box-shadow:5px 5px 0 var(--accent); }
+.box.y { box-shadow:5px 5px 0 var(--hi); } .box.r { box-shadow:5px 5px 0 var(--red); } .box.g { box-shadow:5px 5px 0 var(--green); }
+ol.steps { counter-reset:s; list-style:none; padding:0; margin:0; }
+ol.steps > li { counter-increment:s; display:grid; grid-template-columns:1fr 230px; gap:20px; align-items:start; background:#fff; border:3px solid var(--ink); padding:16px 18px; margin:0 0 16px; break-inside:avoid; }
+ol.steps > li.no-img { grid-template-columns:1fr; }
+.n { font:400 30px/1 var(--display); color:var(--accent-ink); margin-right:8px; }
+.do { font-weight:700; }
+.expect { margin-top:8px; padding:8px 12px; background:#F1FBEF; border-left:6px solid var(--green); font-size:15px; }
+.expect b { font-family:var(--mono); font-size:12px; letter-spacing:1px; }
+figure { margin:0; }
+figure img { width:100%; border:3px solid var(--ink); display:block; }
+figcaption { font:12px/1.4 var(--mono); color:var(--mute); margin-top:6px; }
+.kbd { font:700 14px var(--body); text-transform:uppercase; background:var(--hi); border:2px solid var(--ink); padding:0 6px; white-space:nowrap; }
+table { border-collapse:collapse; width:100%; background:#fff; border:3px solid var(--ink); }
+td, th { padding:10px 12px; border-top:2px solid var(--paper); vertical-align:top; text-align:left; }
+th { font:700 12px var(--mono); text-transform:uppercase; letter-spacing:1px; background:var(--ink); color:#fff; }
+.toc a { color:var(--accent-ink); font-weight:700; }
+.muted { color:var(--mute); font-size:15px; }
+@media (max-width:640px) { ol.steps > li { grid-template-columns:1fr; } }
+@media print {
+  body { background:#fff; font-size:13px; } .cover { margin:0 0 20px; }
+  main { padding:0 10px; } h2 { break-after:avoid; margin-top:26px; } ol.steps > li { grid-template-columns:1fr 170px; }
+  .box, ol.steps > li { box-shadow:none; } a { color:inherit; }
+  .pb { break-before:page; }
+}
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<main>
+<div class="cover">
+  <h1>GETTING STARTED WITH STAGECALL</h1>
+  <div class="hand">for venues and artists</div>
+  <p>How to make an account, post or find a gig, apply, and get booked. Written for the app at <b>jmainord-cell.github.io/StageCall-App</b>, version <code>main @ 187852a</code>, checked on 2 December 2026. Every screenshot is from the live app. The numbered yellow outline shows what to tap.</p>
+</div>
+
+<div class="box y">
+  <b>Who this guide is for</b>
+  <ul style="margin:6px 0 0">
+    <li><b>Venue owners</b> (a bar, café, club or small stage) who want to book a DJ, band, solo musician or singer.</li>
+    <li><b>Artists</b> (DJs, bands, solo musicians, singers) who want paid gigs nearby.</li>
+  </ul>
+  <p style="margin:8px 0 0" class="muted">No technical knowledge needed. If you're a venue, read Parts 1, 2 and 4; if you're an artist, Parts 1, 3 and 5. Reading all of it shows how the two sides connect.</p>
+</div>
+
+<p class="toc"><b>Contents:</b> <a href="#prereq">Before you start</a> · <a href="#p1">1 · Set up your account</a> · <a href="#p2">2 · Venue: post a gig</a> · <a href="#p3">3 · Artist: apply</a> · <a href="#p4">4 · Venue: book</a> · <a href="#p5">5 · Artist: see your booking</a> · <a href="#help">Troubleshooting &amp; FAQ</a></p>
+
+<h2 id="prereq">Before you start</h2>
+<ul>
+  <li>A phone or computer with an up-to-date web browser (tested in Chrome). There is nothing to install.</li>
+  <li>An internet connection.</li>
+  <li>An email address and a password of <b>at least 8 characters</b>. You don't need to confirm the email.</li>
+  <li><b>About 5 minutes.</b></li>
+</ul>
+<div class="box r"><b>Heads-up:</b> the sign-in screen has <span class="kbd">Try as an artist</span> and <span class="kbd">Try as a venue</span> buttons, but they aren't switched on yet. Tapping one only shows "The sample login isn't switched on yet." Make your own account instead (Part 1).</div>
+
+<h2 id="p1">1 · Set up your account <span class="tag">everyone</span></h2>
+<ol class="steps">
+  <li><div><span class="n">1</span><span class="do">Open the app</span> in your browser: <b>https://jmainord-cell.github.io/StageCall-App/</b>
+      <div class="expect"><b>YOU SHOULD SEE</b> "Welcome back", with <span class="kbd">Sign in</span> and <span class="kbd">Create account</span> at the top.</div>
+      <p><span class="n">2</span><span class="do">Tap <span class="kbd">Create account</span></span> (outline 1).</p>
+      <div class="expect"><b>YOU SHOULD SEE</b> the title change to "Join StageCall" and an "I'm a" choice appear.</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-01-create-account-tab.png" alt="Sign-in screen with the Create account tab outlined"><figcaption>Sign-in screen. ① Create account.</figcaption></figure></li>
+  <li><div><span class="n">3</span><span class="do">Choose who you are</span>: <span class="kbd">Artist / band</span> or <span class="kbd">Venue</span> (outline 2).
+      <p><span class="n">4</span><span class="do">Type your email and a password</span> (8+ characters), then tap the pink <span class="kbd">Create account</span> button.</p>
+      <div class="expect"><b>YOU SHOULD SEE</b> a profile form titled "Your venue" or "Your act".</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-02-sign-up-form.png" alt="Join StageCall form: I'm a Artist/band or Venue, email, password"><figcaption>Sign-up form. ② Pick Venue or Artist / band.</figcaption></figure></li>
+  <li class="no-img"><div><span class="n">5</span><span class="do">Fill in your profile.</span>
+      <table style="margin-top:8px"><tr><th>If you're a venue</th><th>If you're an artist</th></tr>
+        <tr><td>Venue name · What kind of place · Town · We book (DJ, Band, Solo, Singer) · Stage &amp; sound · About (optional)</td>
+            <td>Artist or band name · What you do · Styles · Home town · Short bio (optional)</td></tr></table>
+      <p><span class="n">6</span><span class="do">Tap <span class="kbd">Save profile</span>.</span></p>
+      <div class="expect"><b>YOU SHOULD SEE</b> the main app with tabs along the bottom: <b>Gigs · Map · Reels · Profile</b>. The button in the top-right corner says <b>Venue</b> or <b>Artist</b>.</div>
+      <p class="muted">Your town matters: distances to gigs are measured from it. You can't edit the profile after saving yet (see FAQ), so check the spelling.</p></div></li>
+</ol>
+
+<h2 id="p2" class="pb">2 · Post a gig <span class="tag">venue</span></h2>
+<ol class="steps">
+  <li><div><span class="n">1</span><span class="do">Open the <b>Gigs</b> tab</span> and, under "Post a gig · Who do you need?", <span class="do">tap the kind of act</span>: DJ, Band, Solo musician or Singer (outline 1 shows Singer).
+      <div class="expect"><b>YOU SHOULD SEE</b> a form slide up titled "Post a singer gig" (or DJ, band…).</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-03-venue-post-tile.png" alt="Venue Gigs tab with the Singer tile outlined"><figcaption>Venue's Gigs tab. ① Singer.</figcaption></figure></li>
+  <li><div><span class="n">2</span><span class="do">Choose the details</span>, each with one tap:
+      <ul style="margin:6px 0"><li><b>Date</b>: Tonight, Tomorrow, Fri, Sat, Sun</li><li><b>Start time</b> and <b>Pay</b> ($100–$500)</li><li><b>Style</b>: Any, Rock, Country, Jazz, House, Acoustic, Blues</li><li><b>Draw artists from</b>: Town, Region or Statewide</li><li><b>Travel help</b>: None, Gas, or Gas + room</li></ul>
+      Check the <b>Preview</b> card, then <span class="do">tap <span class="kbd">Post gig</span></span> (outline 2).
+      <div class="expect"><b>YOU SHOULD SEE</b> the gig under <b>Your gigs</b> with "No applicants yet". Artists within the range you picked now see it.</div>
+      <p class="muted">Posting can't be undone from the app yet, so double-check the details.</p></div>
+    <figure><img src="evidence/screenshots/guide/guide-04-venue-post-form.png" alt="Post a singer gig form scrolled to pay, style, reach, travel help, preview and Post gig button"><figcaption>Post form (scrolled). ② Post gig.</figcaption></figure></li>
+</ol>
+
+<h2 id="p3">3 · Find a gig and apply <span class="tag g">artist</span></h2>
+<ol class="steps">
+  <li><div><span class="n">1</span><span class="do">Open the <b>Gigs</b> tab.</span> Make sure <span class="kbd">Venue gigs</span> is selected at the top. Use the yellow menu to choose <b>Within 15 mi</b>, <b>Within 75 mi</b> or <b>Anywhere in state</b>, and the chips (All, DJ, Band, Solo, Singer) to filter.
+      <p><span class="n">2</span><span class="do">Tap <span class="kbd">Apply</span></span> on a gig you want (outline 1). Each card shows the venue, the act, style, day and time, the pay, and how far away it is.</p>
+      <div class="expect"><b>YOU SHOULD SEE</b> a note "Applied to [venue]."</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-05-artist-apply.png" alt="Gigs near you list with the Apply button on The Corner Stage outlined"><figcaption>Gigs near you. ① Apply.</figcaption></figure></li>
+  <li><div><span class="n">3</span><span class="do">Check the card changed.</span>
+      <div class="expect"><b>YOU SHOULD SEE</b> "Applied · waiting on the venue" and the button now says <b>Withdraw application</b> (outline 2). Your application is saved: it's still there if you refresh or come back later.</div>
+      <p class="muted">Changed your mind? Tap <b>Withdraw application</b>. To see all your applications, open <b>Profile → Waiting to hear back</b>.</p></div>
+    <figure><img src="evidence/screenshots/guide/guide-06-artist-applied.png" alt="The same gig card now shows Applied, waiting on the venue, and a Withdraw application button"><figcaption>After applying. ② Withdraw application.</figcaption></figure></li>
+</ol>
+
+<h2 id="p4" class="pb">4 · Review applicants and book <span class="tag">venue</span></h2>
+<ol class="steps">
+  <li><div><span class="n">1</span>On <b>Gigs</b>, scroll to <b>Your gigs</b>. A gig with applicants shows a badge like "1 applied". <span class="do">Tap the gig</span> (outline 1).
+      <div class="expect"><b>YOU SHOULD SEE</b> a sheet with the gig's details and a list of applicants, each with name, act, styles and distance.</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-07-venue-your-gigs.png" alt="Your gigs list with a Singer wanted gig showing 1 applied, outlined"><figcaption>Your gigs. ① A gig with 1 applicant.</figcaption></figure></li>
+  <li><div><span class="n">2</span><span class="do">Tap <span class="kbd">Book</span></span> next to the artist you want (outline 2), or <span class="kbd">Decline</span> if they're not a fit (you can <b>Undo</b> a decline).
+      <div class="expect"><b>YOU SHOULD SEE</b> "Booked [artist]." The applicant's status becomes <b>Booked</b>.</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-08-venue-book.png" alt="Applicant sheet: Mara Voss with Decline and Book; Book outlined"><figcaption>Applicants. ② Book.</figcaption></figure></li>
+  <li><div><span class="n">3</span><span class="do">Confirm the booking.</span>
+      <div class="expect"><b>YOU SHOULD SEE</b> a green banner "[Artist] is booked for this gig. The other applicants will see the spot is filled." The gig now shows as a <b>live show</b> on the Map.</div>
+      <p>Booked the wrong person? <span class="do">Tap <span class="kbd">Undo booking</span></span> (outline 3) and the gig opens again. Tap <b>Done</b> to close.</p></div>
+    <figure><img src="evidence/screenshots/guide/guide-09-venue-booked.png" alt="Sheet with the green booked banner, Mara Voss Booked, and Undo booking outlined"><figcaption>Booked. ③ Undo booking, if needed.</figcaption></figure></li>
+</ol>
+
+<h2 id="p5">5 · See your booking <span class="tag g">artist</span></h2>
+<ol class="steps">
+  <li><div><span class="n">1</span>Open the app again (or refresh) and go to <b>Gigs</b>.
+      <div class="expect"><b>YOU SHOULD SEE</b> "You're booked. See you there!" on the gig (outline 1). If you weren't chosen, it says "Not selected".</div></div>
+    <figure><img src="evidence/screenshots/guide/guide-10-artist-booked.png" alt="Gig card reading You're booked. See you there!"><figcaption>① You're booked.</figcaption></figure></li>
+  <li><div><span class="n">2</span><span class="do">Tap <b>Profile</b></span> and look under <b>Upcoming</b> (outline 2).
+      <div class="expect"><b>YOU SHOULD SEE</b> the show with the date, time, town and pay, marked <b>Booked</b>. After the date it moves to <b>Past events</b>.</div>
+      <p class="muted">That's the whole loop: post → apply → book → booked. 🎤</p></div>
+    <figure><img src="evidence/screenshots/guide/guide-11-artist-upcoming.png" alt="Profile showing Upcoming with two Corner Stage shows marked Booked"><figcaption>Profile. ② Upcoming.</figcaption></figure></li>
+</ol>
+
+<h2 id="help" class="pb">Troubleshooting &amp; FAQ</h2>
+<table>
+  <tr><th style="width:38%">Problem</th><th>What to do</th></tr>
+  <tr><td>"The sample login isn't switched on yet" when I tap <b>Try as an artist / venue</b></td><td>Those demo buttons aren't turned on in this version. Use <b>Create account</b> (Part 1).</td></tr>
+  <tr><td>Sign-up says my password is too short</td><td>Use at least 8 characters.</td></tr>
+  <tr><td>I tapped Apply or Book and nothing changed</td><td>Wait 1–2 seconds; it's saving to the database. If nothing changes, check your internet connection and refresh the page.</td></tr>
+  <tr><td>I refreshed and landed on Profile (or Map) instead of Gigs</td><td>The app reopens the last tab you used. Tap <b>Gigs</b> at the bottom.</td></tr>
+  <tr><td>I'm an artist and I don't see a gig I expected</td><td>Widen the distance (yellow menu → <b>Anywhere in state</b>), set the type chip to <b>All</b>, and make sure <b>Venue gigs</b> (not Musicians) is selected. Venues choose how far their gig reaches, so it may not be open to your town.</td></tr>
+  <tr><td>I'm a venue and my gig has no applicants</td><td>Artists only see gigs within the reach you picked. A wider reach (Region or Statewide) or travel help reaches more people.</td></tr>
+  <tr><td>Can I change my profile?</td><td>Not yet: editing after sign-up isn't built. You can add social links and videos, audio or photos from <b>Profile</b>.</td></tr>
+  <tr><td>Can I message the venue or artist?</td><td>Not yet. Messaging and payments aren't built; agree on details outside the app for now.</td></tr>
+  <tr><td>Are the other artists and venues real?</td><td>No. The sample artists and venues (Mara Voss, The Corner Stage, and others) are made up for the demo; the towns are real. See <b>About &amp; credits</b> on the sign-in screen.</td></tr>
+  <tr><td>Is it only for Arkansas?</td><td>The prototype's sample data and town list are Arkansas, with home in Fayetteville.</td></tr>
+</table>
+
+<h3>How this guide was checked</h3>
+<p class="muted">Parts 3–5 were run on the live app on 2 December 2026 with the app's fictional sample accounts, and every change was undone afterwards. The screenshots come from that run. Parts 1 and 2 show the real screens, but the forms weren't submitted, to keep test accounts and gigs off the shared live app. <b>Checked by hand as a first-time user:</b> ______________________ on ____ December 2026. Corrections made: see <code>reflection.md</code>.</p>
+</main>
+<div class="tape"></div>
+</body>
+</html>

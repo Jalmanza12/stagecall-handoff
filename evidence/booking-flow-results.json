@@ -1,0 +1,65 @@
+{
+  "when": "2026-12-02T19:46:00.507Z",
+  "results": [
+    {
+      "id": "demo-button",
+      "expected": "Try as a venue signs in to the sample venue",
+      "actual": "Toast: \"The sample login isn’t switched on yet\" (no demo password set in api.js)",
+      "pass": false
+    },
+    {
+      "id": "W1-start",
+      "expected": "Corner Stage Fri gig shows an Apply button",
+      "actual": "button says \"APPLY\"",
+      "pass": true
+    },
+    {
+      "id": "W1-applied",
+      "expected": "Button changes to \"Withdraw application\"",
+      "actual": "button says \"WITHDRAW APPLICATION\"",
+      "pass": true
+    },
+    {
+      "id": "W1-persists",
+      "expected": "After a page refresh the application is still there",
+      "actual": "button says \"WITHDRAW APPLICATION\"",
+      "pass": true
+    },
+    {
+      "id": "W1-profile",
+      "expected": "Profile → Waiting to hear back lists The Corner Stage",
+      "actual": "listed under Waiting to hear back",
+      "pass": true
+    },
+    {
+      "id": "W2-applicant",
+      "expected": "Review sheet lists Mara Voss with Decline / Book",
+      "actual": "Mara Voss listed with Decline and Book",
+      "pass": true
+    },
+    {
+      "id": "W2-booked",
+      "expected": "Banner \"Mara Voss is booked for this gig\"",
+      "actual": "banner shown, status BOOKED",
+      "pass": true
+    },
+    {
+      "id": "W2-artist-sees",
+      "expected": "Artist Gigs shows \"You’re booked\" on the Fri gig",
+      "actual": "Fri gig shows \"You’re booked. See you there!\"",
+      "pass": true
+    },
+    {
+      "id": "W2-profile",
+      "expected": "Profile → Upcoming now lists two Corner Stage shows",
+      "actual": "2 Corner Stage show(s) under Upcoming",
+      "pass": true
+    },
+    {
+      "id": "cleanup",
+      "expected": "Booking undone and application withdrawn: button says Apply again",
+      "actual": "button says \"APPLY\"",
+      "pass": true
+    }
+  ]
+}

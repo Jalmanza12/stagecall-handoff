@@ -1,0 +1,9 @@
+{
+  "label": "after",
+  "base": "http://localhost:8802/",
+  "when": "2026-12-02T19:53:39.396Z",
+  "expected": "Profile tab shows Mara Voss, \"Signed in as …\" and Upcoming; no page errors",
+  "actual": "Profile rendered with \"Signed in as mara-voss@example.com\" and Upcoming",
+  "pageErrors": [],
+  "pass": true
+}

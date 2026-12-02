@@ -1,0 +1,32 @@
+2026-12-02T19:45:05.239Z  console error: Failed to load resource: the server responded with a status of 404 ()
+2026-12-02T19:45:06.763Z  screenshot ../../evidence/screenshots/01-sign-in.png
+2026-12-02T19:45:07.886Z  screenshot ../../evidence/screenshots/02-create-account.png
+2026-12-02T19:45:08.557Z  FAIL demo-button: Toast: "The sample login isn’t switched on yet" (no demo password set in api.js)
+2026-12-02T19:45:09.024Z  screenshot ../../evidence/screenshots/03-demo-button-not-on.png
+2026-12-02T19:45:15.403Z  signed in as corner-stage@example.com
+2026-12-02T19:45:22.170Z  signed in as mara-voss@example.com
+2026-12-02T19:45:23.216Z  screenshot ../../evidence/screenshots/04-artist-gigs.png
+2026-12-02T19:45:23.217Z  PASS W1-start: button says "APPLY"
+2026-12-02T19:45:24.650Z  apply round-trip: 1433 ms
+2026-12-02T19:45:24.653Z  PASS W1-applied: button says "WITHDRAW APPLICATION"
+2026-12-02T19:45:25.695Z  screenshot ../../evidence/screenshots/05-artist-applied.png
+2026-12-02T19:45:29.261Z  PASS W1-persists: button says "WITHDRAW APPLICATION"
+2026-12-02T19:45:29.323Z  PASS W1-profile: listed under Waiting to hear back
+2026-12-02T19:45:30.346Z  screenshot ../../evidence/screenshots/06-artist-waiting.png
+2026-12-02T19:45:36.880Z  signed in as corner-stage@example.com
+2026-12-02T19:45:37.868Z  screenshot ../../evidence/screenshots/07-venue-gigs.png
+2026-12-02T19:45:38.887Z  screenshot ../../evidence/screenshots/08-venue-post-form.png
+2026-12-02T19:45:39.332Z  PASS W2-applicant: Mara Voss listed with Decline and Book
+2026-12-02T19:45:40.345Z  screenshot ../../evidence/screenshots/09-venue-review.png
+2026-12-02T19:45:41.549Z  book round-trip: 1204 ms
+2026-12-02T19:45:41.551Z  PASS W2-booked: banner shown, status BOOKED
+2026-12-02T19:45:42.528Z  screenshot ../../evidence/screenshots/10-venue-booked.png
+2026-12-02T19:45:44.790Z  PASS W2-artist-sees: Fri gig shows "You’re booked. See you there!"
+2026-12-02T19:45:45.867Z  screenshot ../../evidence/screenshots/11-artist-booked.png
+2026-12-02T19:45:45.903Z  PASS W2-profile: 2 Corner Stage show(s) under Upcoming
+2026-12-02T19:45:46.916Z  screenshot ../../evidence/screenshots/12-artist-upcoming.png
+2026-12-02T19:45:49.651Z  screenshot ../../evidence/screenshots/13-map.png
+2026-12-02T19:45:51.410Z  screenshot ../../evidence/screenshots/14-reels.png
+2026-12-02T19:45:52.529Z  screenshot ../../evidence/screenshots/15-musicians.png
+2026-12-02T19:45:55.067Z  screenshot ../../evidence/screenshots/16-cleanup-unbooked.png
+2026-12-02T19:46:00.507Z  PASS cleanup: button says "APPLY"

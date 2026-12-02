@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" role="img" aria-labelledby="t d">
+  <title id="t">StageCall at a glance</title>
+  <desc id="d">How a venue and an artist get from a gig post to a booked show in StageCall, what runs behind the app, and what is built, broken or planned as of 2 December 2026.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;600;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@700&amp;display=swap');
+    .disp { font-family: Anton, Impact, 'Arial Narrow', sans-serif; letter-spacing: .5px; }
+    .body { font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'Space Mono', ui-monospace, Menlo, monospace; }
+    .hand { font-family: Caveat, 'Comic Sans MS', cursive; }
+    .ink { fill: #1A1714; }
+    .mute { fill: #4A4A4A; }
+    .paper { fill: #FFFFFF; stroke: #1A1714; stroke-width: 3; }
+    .arrow { stroke: #FFF200; stroke-width: 5; fill: none; stroke-linecap: round; }
+  </style>
+  <defs>
+    <pattern id="hazard" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="9" height="18" fill="#FFF200"/><rect x="9" width="9" height="18" fill="#121014"/>
+    </pattern>
+    <marker id="head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FFF200"/>
+    </marker>
+    <marker id="headInk" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1A1714"/>
+    </marker>
+  </defs>
+
+  <!-- the wall -->
+  <rect width="1600" height="1060" fill="#121014"/>
+  <rect y="0" width="1600" height="16" fill="url(#hazard)"/>
+  <rect y="1044" width="1600" height="16" fill="url(#hazard)"/>
+
+  <!-- title -->
+  <g transform="translate(60 52)">
+    <rect x="0" y="0" width="70" height="70" rx="8" fill="#FFF200" stroke="#FF1F8E" stroke-width="4"/>
+    <text x="35" y="50" text-anchor="middle" font-size="40" class="disp ink">♫</text>
+    <text x="96" y="58" font-size="68" class="disp" fill="#FFFFFF">STAGECALL</text>
+    <text x="440" y="56" font-size="40" class="hand" fill="#FFF200">gigs for local artists &amp; venues</text>
+    <text x="96" y="98" font-size="20" class="body" fill="#D4D4D4">A gig marketplace for small towns and whole states. The prototype is set in Arkansas, with "home" in Fayetteville.</text>
+  </g>
+  <g transform="translate(1250 40) rotate(4)">
+    <rect width="290" height="96" fill="#FFF200" stroke="#1A1714" stroke-width="3"/>
+    <text x="16" y="34" font-size="17" class="mono ink" font-weight="700">VERSION main @ 187852a</text>
+    <text x="16" y="60" font-size="17" class="mono ink">checked 2 Dec 2026</text>
+    <text x="16" y="84" font-size="17" class="mono ink">2 workflows tested: PASS</text>
+  </g>
+
+  <!-- column headings -->
+  <g transform="translate(60 190)">
+    <rect width="280" height="48" fill="#FF1F8E" stroke="#1A1714" stroke-width="3"/>
+    <text x="18" y="34" font-size="28" class="disp ink">IF YOU'RE A VENUE</text>
+  </g>
+  <g transform="translate(1260 190)">
+    <rect width="280" height="48" fill="#39FF14" stroke="#1A1714" stroke-width="3"/>
+    <text x="18" y="34" font-size="28" class="disp ink">IF YOU'RE AN ARTIST</text>
+  </g>
+
+  <!-- VENUE steps -->
+  <g transform="translate(60 262)">
+    <rect class="paper" width="420" height="140"/>
+    <text x="20" y="40" font-size="30" class="disp" fill="#D10069">1  POST A GIG</text>
+    <text x="20" y="72" font-size="18" class="body ink">Pick DJ, Band, Solo musician or Singer, then</text>
+    <text x="20" y="96" font-size="18" class="body ink">date, start time, pay, style, how far to reach</text>
+    <text x="20" y="120" font-size="18" class="body ink">(town, region, statewide) and travel help.</text>
+  </g>
+  <g transform="translate(60 432)">
+    <rect class="paper" width="420" height="140"/>
+    <text x="20" y="40" font-size="30" class="disp" fill="#D10069">3  REVIEW APPLICANTS</text>
+    <text x="20" y="72" font-size="18" class="body ink">Gigs → Your gigs → tap a gig to see who</text>
+    <text x="20" y="96" font-size="18" class="body ink">applied: name, act, styles and distance.</text>
+    <text x="20" y="120" font-size="18" class="body ink">Decline (with Undo) or Book.</text>
+  </g>
+  <g transform="translate(60 602)">
+    <rect class="paper" width="420" height="140"/>
+    <text x="20" y="40" font-size="30" class="disp" fill="#D10069">4  BOOK</text>
+    <text x="20" y="72" font-size="18" class="body ink">One tap. The gig is filled, every other</text>
+    <text x="20" y="96" font-size="18" class="body ink">applicant sees "Not selected", and</text>
+    <text x="20" y="120" font-size="18" class="body ink">Undo booking reopens it.</text>
+  </g>
+
+  <!-- ARTIST steps -->
+  <g transform="translate(1120 262)">
+    <rect class="paper" width="420" height="140"/>
+    <text x="20" y="40" font-size="30" class="disp" fill="#1A1714">2  FIND &amp; APPLY</text>
+    <text x="20" y="72" font-size="18" class="body ink">Gigs near you: within 15 mi, 75 mi or</text>
+    <text x="20" y="96" font-size="18" class="body ink">statewide, filtered by type. Each shows pay,</text>
+    <text x="20" y="120" font-size="18" class="body ink">distance, travel help. Tap Apply.</text>
+  </g>
+  <g transform="translate(1120 432)">
+    <rect class="paper" width="420" height="140"/>
+    <text x="20" y="40" font-size="30" class="disp" fill="#1A1714">WAIT TO HEAR BACK</text>
+    <text x="20" y="72" font-size="18" class="body ink">Profile → Waiting to hear back lists</text>
+    <text x="20" y="96" font-size="18" class="body ink">each application. Withdraw any time</text>
+    <text x="20" y="120" font-size="18" class="body ink">before you're booked.</text>
+  </g>
+  <g transform="translate(1120 602)">
+    <rect class="paper" width="420" height="140"/>
+    <text x="20" y="40" font-size="30" class="disp" fill="#1A1714">5  YOU'RE BOOKED</text>
+    <text x="20" y="72" font-size="18" class="body ink">The gig says "You're booked. See you</text>
+    <text x="20" y="96" font-size="18" class="body ink">there!" and moves to Profile → Upcoming;</text>
+    <text x="20" y="120" font-size="18" class="body ink">after the date it's under Past events.</text>
+  </g>
+
+  <!-- arrows across the middle -->
+  <path class="arrow" d="M480 332 C 760 300, 860 300, 1110 332" marker-end="url(#head)"/>
+  <text x="795" y="296" text-anchor="middle" font-size="26" class="hand" fill="#FFF200">gig shows up for artists in range</text>
+  <path class="arrow" d="M1110 502 H 492" marker-end="url(#head)"/>
+  <text x="800" y="488" text-anchor="middle" font-size="26" class="hand" fill="#FFF200">application lands with the venue</text>
+  <path class="arrow" d="M480 672 C 760 640, 860 640, 1110 672" marker-end="url(#head)"/>
+  <text x="795" y="636" text-anchor="middle" font-size="26" class="hand" fill="#FFF200">artist sees the booking</text>
+
+  <!-- map result -->
+  <g transform="translate(600 690) rotate(-2)">
+    <rect width="400" height="96" fill="#39FF14" stroke="#1A1714" stroke-width="3"/>
+    <text x="200" y="40" text-anchor="middle" font-size="28" class="disp ink">IT'S A LIVE SHOW</text>
+    <text x="200" y="72" text-anchor="middle" font-size="18" class="body ink">The booked gig turns green on the Map tab.</text>
+  </g>
+
+  <!-- also in the app -->
+  <g transform="translate(60 776)">
+    <text x="0" y="0" font-size="22" class="mono" fill="#FFF200" font-weight="700">ALSO IN THE APP</text>
+    <text x="0" y="30" font-size="18" class="body" fill="#FFFFFF">Musicians board (bands ↔ singers team up) · Map of Arkansas · Reels feed</text>
+  </g>
+
+  <!-- behind the app -->
+  <g transform="translate(60 836)">
+    <rect width="900" height="180" fill="#EEEDE8" stroke="#1A1714" stroke-width="3"/>
+    <text x="20" y="38" font-size="26" class="disp ink">BEHIND THE APP</text>
+    <g transform="translate(20 60)">
+      <rect width="230" height="96" class="paper"/>
+      <text x="14" y="32" font-size="18" class="mono ink" font-weight="700">index.html</text>
+      <text x="14" y="58" font-size="16" class="body mute">every screen; runs in</text>
+      <text x="14" y="80" font-size="16" class="body mute">the browser, no install</text>
+    </g>
+    <path d="M254 108 H 300" stroke="#1A1714" stroke-width="4" marker-end="url(#headInk)"/>
+    <g transform="translate(310 60)">
+      <rect width="200" height="96" class="paper"/>
+      <text x="14" y="32" font-size="18" class="mono ink" font-weight="700">api.js</text>
+      <text x="14" y="58" font-size="16" class="body mute">every database</text>
+      <text x="14" y="80" font-size="16" class="body mute">call in one file</text>
+    </g>
+    <path d="M514 108 H 560" stroke="#1A1714" stroke-width="4" marker-end="url(#headInk)"/>
+    <g transform="translate(570 60)">
+      <rect width="310" height="96" fill="#FF1F8E" stroke="#1A1714" stroke-width="3"/>
+      <text x="14" y="32" font-size="18" class="mono ink" font-weight="700">Supabase</text>
+      <text x="14" y="58" font-size="16" class="body ink">Postgres + row-level security,</text>
+      <text x="14" y="80" font-size="16" class="body ink">email sign-in, file storage (50 MB)</text>
+    </g>
+  </g>
+
+  <!-- status -->
+  <g transform="translate(1000 776)">
+    <rect width="540" height="240" class="paper"/>
+    <text x="20" y="40" font-size="26" class="disp ink">STATUS · 2 DEC 2026</text>
+    <rect x="20" y="58" width="18" height="18" fill="#39FF14" stroke="#1A1714" stroke-width="2"/>
+    <text x="48" y="74" font-size="17" class="body ink"><tspan font-weight="700">Tested, works:</tspan> sign-in, apply, book, undo</text>
+    <rect x="20" y="92" width="18" height="18" fill="#E0001B" stroke="#1A1714" stroke-width="2"/>
+    <text x="48" y="108" font-size="17" class="body ink"><tspan font-weight="700">Known issue:</tspan> "Try as an artist / venue"</text>
+    <text x="48" y="130" font-size="17" class="body ink">buttons aren't switched on: use Create account</text>
+    <rect x="20" y="148" width="18" height="18" fill="#FFFFFF" stroke="#1A1714" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="48" y="164" font-size="17" class="body ink"><tspan font-weight="700">Not built yet:</tspan> edit profile, invitations for</text>
+    <text x="48" y="186" font-size="17" class="body ink">artists, messaging, payments, fan role</text>
+    <text x="20" y="222" font-size="14" class="mono mute">Sample artists &amp; venues are fictional.</text>
+  </g>
+</svg>
