@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig,
-  delayRender, continueRender, Easing,
+  delayRender, continueRender, Easing, Audio,
 } from 'remotion';
 
 const C = { wall: '#121014', ink: '#1A1714', paper: '#FFFFFF', pink: '#FF1F8E', green: '#39FF14', yellow: '#FFF200', red: '#E0001B', mute: '#D4D4D4' };
@@ -140,6 +140,8 @@ export const Showcase: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.wall }}>
       <style>{"@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&family=Space+Mono:wght@700&family=Caveat:wght@700&display=block');"}</style>
+      {/* original track, synthesized by music/make_music.py (no third-party audio) */}
+      <Audio src={staticFile('music.wav')} volume={0.55} />
       <Sequence {...seq('problem')}><Problem /></Sequence>
       <Sequence {...seq('post')}>
         <Caption who="VENUE" color={C.pink} step="1" title="POST A GIG" lines={['Pick the act: DJ, band, solo, singer.', 'Set the date, pay, style and how far to reach.', 'Tap Post gig.']} />

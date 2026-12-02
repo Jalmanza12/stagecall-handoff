@@ -2,7 +2,7 @@
 
 Tools, skills and integrations I looked into for this package, what each did, and what I had to correct. The AI assistant was Claude Code (Claude Opus 5.5) in the terminal on macOS 26.6, used on 2 December 2026.
 
-**Summary:** 9 investigated, 6 used successfully.
+**Summary:** 10 investigated, 7 used successfully.
 
 | # | Tool and source | Version | What I installed or enabled | Task, and output evidence | Human correction | How useful |
 |---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@ Tools, skills and integrations I looked into for this package, what each did, an
 | 7 | **FFmpeg** (system install) | — | **Investigated, not used**: not installed (`which ffmpeg` found nothing). I chose not to install it because Remotion ships its own. | — | — | n/a |
 | 8 | **ImageMagick** (`magick` / `montage`) | — | **Investigated, not used**: not installed; used `sips` and an HTML contact sheet screenshotted in Chrome instead. | — | — | n/a |
 | 9 | **Claude in Chrome** (browser extension that lets Claude drive my real Chrome) | — | **Investigated, not used**: the extension isn't connected in this session, so I used headless Chrome through Playwright (#1). That also kept my own browser sessions out of it. | — | — | n/a |
+| 10 | **Python + NumPy audio synthesis** (my own script, no samples or downloads) | Python 3, NumPy 2.4.6 | Nothing new; NumPy was already installed | Original background music for the video: 140 BPM punk-pop (power chords, bass, drums), 72 s, built to match the scenes (quiet intro, full band from 11 s, lift at the result, fade out). `source/video/music/make_music.py` → `public/music.wav`, mixed into `showcase.mp4` at 55% volume | Measured the levels instead of guessing: track peak -1 dBFS; final video audio peak -6.5 dBFS, average about -22 dBFS, so it stays in the background. Chose to synthesize instead of downloading a track, so there's no licensing question. | Medium: simple but fully owned. A licensed track from a royalty-free library would sound more polished. |
 
 ## Safety notes
 
