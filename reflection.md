@@ -1,31 +1,11 @@
-# Reflection (200–300 words)
+# Reflection
 
-> **To write yourself.** The assignment asks for your own reflection. Replace this whole file with your 200–300 words. The notes below are facts from the work to draw on; they are not the reflection.
+The next person for StageCall is a venue owner or an artist opening the app for the first time. They don't need the architecture; they need to know how to get in, how to post or apply, and what happens after someone taps Book. The biggest surprise was that the demo buttons don't sign anyone in, so the guide tells new users to create an account and lists the buttons as a known issue.
 
-**Prompts to answer:** Who is the next person and what do they need? Which tools did you try and use, and how useful were they? Compare the text and visual/interactive versions for speed of finding information, clarity, omissions and best context. What assets did you reuse? What did you correct by hand, and what is still unverified or limited? Which workflow will you keep using and why?
+I investigated ten tools and used seven. Playwright driving Chrome was the most useful: an AI agent ran the real booking loop, took every screenshot and undid its own changes, so the tests, guide and video all share one source. Remotion turned those screenshots into a 72-second video, but it required writing code. System FFmpeg, ImageMagick and Claude in Chrome weren't available, so I used substitutes.
 
----
+Comparing formats, the text summary is the quickest to read and the easiest to paste into an email, but it buries what's tested versus planned in a paragraph. The interactive overview answers "what's broken?" in one tap and lets each role see only its own steps, but it needs a browser.
 
-### Facts you can use
+The AI output still needed human correction. The first infographic claimed posting a gig was tested when it wasn't, the test script reported false failures because of fixed waits, and a CSS bug showed both roles at once. Some things remain unverified: sign-up and posting weren't submitted, to keep the live database clean; the green Map pin comes from the README; and testing covered only Chrome at phone size.
 
-- **Next person:** a venue owner or an artist trying StageCall for the first time. They need to know how to get in (the demo buttons don't work, so they must create an account), how to post or apply, and what happens next.
-- **Tools:** see `tool-log.md`. Used: Playwright + Chrome, Remotion, hand-written SVG, Chrome PDF export, `sips`, Remotion's FFmpeg. Investigated but not used: system FFmpeg, ImageMagick, Claude in Chrome.
-- **Text vs. visual:** `text-summary.md` and `overview.html` hold the same facts.
-  - Text: 5 short paragraphs, fast to read top to bottom, but "what's tested vs. planned" is buried mid-paragraph.
-  - Overview: the status filter answers "what's broken?" in one tap (3 known issues), the role toggle shows only your own steps, and screenshots show what the screens look like. It's slower to skim on paper and needs a browser.
-  - The text is better pasted into an email or a submission box; the overview is better for a first visit.
-- **Reused assets:** the same live-app screenshots appear in the test report, the guide, the overview and the video. The same facts appear in the infographic, the overview, the changelog and the guide's FAQ. The before/after run reuses the test scripts.
-- **Corrected by hand:**
-  - The infographic claimed "post" was tested; it wasn't.
-  - The test script recorded false failures (timing) and checked the wrong tab after a refresh.
-  - A CSS bug left both role sections showing in the overview.
-  - The video's result scene had phones covering the heading.
-  - The guide's "checked by" line was left for you to sign, not claimed.
-- **Still unverified or limited:**
-  - Sign-up and posting a gig were not submitted, to keep the shared live database clean.
-  - "Booked gig turns green on the Map" comes from the README.
-  - Tested only in Chrome at phone size.
-  - The PR #4 before/after is a retrospective reproduction.
-- **Workflow worth keeping:** scripted browser runs that take real screenshots and undo their own changes. They can be rerun before every demo and give the guide, tests and video the same source.
-
-**Guide check (do this before writing):** follow `guide.html` on your phone as a new user, note anything that didn't match, and fill in the "Checked by hand" line at the end of the guide.
+The workflow I'll keep is scripted browser runs that capture real screenshots and clean up after themselves, because they can be rerun before every demo.
